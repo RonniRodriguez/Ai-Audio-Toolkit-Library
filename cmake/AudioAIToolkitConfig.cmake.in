@@ -1,0 +1,41 @@
+# AudioAIToolkit CMake Configuration File
+#
+# This file is used by CMake's find_package() to locate AudioAIToolkit.
+#
+# Usage:
+#   find_package(AudioAIToolkit REQUIRED)
+#   target_link_libraries(MyTarget PRIVATE AudioAI::Toolkit)
+#
+# This will define:
+#   AudioAIToolkit_FOUND - True if the library was found
+#   AudioAIToolkit_VERSION - The version of the library
+#   AudioAI::Toolkit - Imported target to link against
+
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/AudioAIToolkitTargets.cmake")
+
+check_required_components(AudioAIToolkit)
+
+# Provide version information
+set(AudioAIToolkit_VERSION "@PROJECT_VERSION@")
+set(AudioAIToolkit_VERSION_MAJOR "@PROJECT_VERSION_MAJOR@")
+set(AudioAIToolkit_VERSION_MINOR "@PROJECT_VERSION_MINOR@")
+set(AudioAIToolkit_VERSION_PATCH "@PROJECT_VERSION_PATCH@")
+
+# Check for optional dependencies
+find_package(onnxruntime QUIET)
+if(onnxruntime_FOUND)
+    set(AudioAIToolkit_HAS_ONNX TRUE)
+else()
+    set(AudioAIToolkit_HAS_ONNX FALSE)
+endif()
+
+# Print configuration summary
+if(NOT AudioAIToolkit_FIND_QUIETLY)
+    message(STATUS "Found AudioAIToolkit: ${AudioAIToolkit_VERSION}")
+    message(STATUS "  ONNX Runtime: ${AudioAIToolkit_HAS_ONNX}")
+endif()
+
+
+

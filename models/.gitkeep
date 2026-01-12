@@ -1,0 +1,12 @@
+# Placeholder for trained ONNX models
+# After training, copy your models here:
+# - noise_suppressor.onnx
+# - beat_detector.onnx
+# - key_detector.onnx
+# - audio_classifier.onnx
+# - separator.onnx
+# - voice_transformer.onnx
+# - auto_eq.onnx
+
+
+
